@@ -1,0 +1,10 @@
+{
+  "appId": "ai.youmonster.app",
+  "appName": "you MONSTER",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#111111"
+  }
+}

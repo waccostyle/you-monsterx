@@ -1,0 +1,7 @@
+// you MONSTER — Gradle-inställningar
+include ':app'
+
+// Capacitor-modulen (node_modules/@capacitor/android/capacitor).
+// Filen genereras av `npx cap sync android`; den är incheckad så att
+// ett rent CI-bygge fungerar även innan sync körts.
+apply from: 'capacitor.settings.gradle'

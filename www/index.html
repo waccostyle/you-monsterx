@@ -1,0 +1,2538 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>you MONSTER // For Science.</title>
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --bg-card: #11131a;
+      --bg-card-alt: #161923;
+      --border: #252a38;
+      --cyan: #00f0ff;
+      --cyan-dim: rgba(0, 240, 255, 0.14);
+      --pink: #ff3b8b;
+      --pink-dim: rgba(255, 59, 139, 0.14);
+      --green: #39ff14;
+      --amber: #ffb800;
+      --text: #e6edf3;
+      --muted: #7d8590;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.16) 0px,
+        rgba(0, 0, 0, 0.16) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      z-index: 9999;
+    }
+
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 96px;
+    }
+
+    header.topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-shadow: 2px 0 var(--pink), -2px 0 var(--cyan);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 620px) {
+      nav.tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--bg);
+      background: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
+    }
+
+    .tab-btn:hover:not(.active) {
+      border-color: var(--cyan);
+      color: var(--text);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 .card {
+      margin-bottom: 0;
+    }
+
+    .card.accent-cyan { border-top: 2px solid var(--cyan); }
+    .card.accent-pink { border-top: 2px solid var(--pink); }
+    .card.accent-green { border-top: 2px solid var(--green); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+    }
+
+    .card-title.pink { color: var(--pink); }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .badge.cyan {
+      color: var(--cyan);
+      border-color: rgba(0, 240, 255, 0.4);
+      background: var(--cyan-dim);
+    }
+
+    .badge.pink {
+      color: var(--pink);
+      border-color: rgba(255, 59, 139, 0.4);
+      background: var(--pink-dim);
+    }
+
+    .big-num {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 4px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .big-num.cyan { color: var(--cyan); }
+    .big-num.pink { color: var(--pink); }
+    .big-num.green { color: var(--green); }
+
+    .sub-stat {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #07080b;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      transition: width 0.25s ease;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    button.btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    button.btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    button.btn:active {
+      transform: scale(0.97);
+    }
+
+    button.btn.primary {
+      background: var(--cyan);
+      color: #050608;
+      border-color: var(--cyan);
+    }
+
+    button.btn.primary:hover {
+      filter: brightness(1.1);
+      color: #050608;
+    }
+
+    button.btn.danger {
+      border-color: rgba(255, 59, 139, 0.5);
+      color: var(--pink);
+    }
+
+    button.btn.danger:hover {
+      background: var(--pink);
+      color: #050608;
+    }
+
+    button.btn.ghost {
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      padding: 6px 9px;
+    }
+
+    button.btn.sm {
+      padding: 5px 8px;
+      font-size: 0.72rem;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="time"],
+    select {
+      background: #08090d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 4px;
+      width: 100%;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 3px 7px;
+      background: #090b10;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--muted);
+    }
+
+    .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .stat-row .lbl { color: var(--muted); }
+    .stat-row .val { font-weight: 700; color: var(--text); }
+    .stat-row .val.cyan { color: var(--cyan); }
+    .stat-row .val.pink { color: var(--pink); }
+    .stat-row .val.green { color: var(--green); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 9, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.2);
+      border-radius: 8px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal-box h2 {
+      font-family: var(--font-mono);
+      margin: 0 0 6px;
+      color: var(--cyan);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    .field-block {
+      margin-bottom: 12px;
+    }
+
+    .field-block label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #111622;
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 10px 16px;
+      border-radius: 5px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+      transition: transform 0.22s ease;
+      z-index: 2000;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== v5: FRONTPAGE / IDAG-KORT ===== */
+    .frontpage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .frontpage { grid-template-columns: 1fr; }
+    }
+
+    .fp-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fp-tile::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+    }
+
+    .fp-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .fp-value {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.15;
+    }
+
+    .fp-value.pink { color: var(--pink); }
+    .fp-value.green { color: var(--green); }
+
+    .fp-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* ===== v5: STREAK-RUTOR ===== */
+    .streak-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .streak-card.done {
+      border-color: rgba(57, 255, 20, 0.45);
+      box-shadow: inset 0 0 18px rgba(57, 255, 20, 0.06);
+    }
+
+    .streak-flame {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.1;
+    }
+
+    .streak-flame.zero { color: var(--muted); }
+
+    .streak-days {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .streak-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .streak-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: #090b10;
+      border: 1px solid var(--border);
+    }
+
+    .streak-dot.on {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 6px rgba(57, 255, 20, 0.5);
+    }
+
+    .streak-dot.today {
+      border-color: var(--cyan);
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: 0.02em;
+      margin: 4px 0;
+    }
+
+    .timer-display.running { color: var(--green); }
+    .timer-display.done { color: var(--pink); }
+
+    .age-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      background: var(--cyan-dim);
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .bmi-scale {
+      display: flex;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+      border: 1px solid var(--border);
+    }
+
+    .bmi-seg { flex: 1; }
+    .bmi-seg.under { background: #2a6fdb; }
+    .bmi-seg.normal { background: var(--green); }
+    .bmi-seg.over { background: var(--amber); }
+    .bmi-seg.obese { background: var(--pink); }
+
+    .bmi-marker {
+      position: relative;
+      height: 0;
+    }
+
+    .bmi-marker::after {
+      content: "\25B2";
+      position: absolute;
+      top: -14px;
+      transform: translateX(-50%);
+      color: var(--text);
+      font-size: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">you MONSTER</div>
+      <div class="brand-sub">For Science. // <a href="https://waek.se" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--cyan);">waek.se</a></div>
+    </div>
+    <div class="header-actions">
+      <select id="soundProfile" style="width:auto; padding:5px 8px; font-size:0.72rem;" title="Alarm-ljud">
+        <option value="cyber">Ljud: Cyber Pulse</option>
+        <option value="flatline">Ljud: CRT Flatline</option>
+        <option value="chime">Ljud: Dual Beep</option>
+      </select>
+      <button class="btn sm" onclick="testAlarmSound()">Testa ljud</button>
+      <button class="btn sm ghost" onclick="openProfileModal()">Profil</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="fasta" onclick="switchTab('fasta')">Fasta</button>
+    <button class="tab-btn" data-tab="vatten" onclick="switchTab('vatten')">Vatten</button>
+    <button class="tab-btn" data-tab="steg" onclick="switchTab('steg')">Steg</button>
+    <button class="tab-btn" data-tab="meds" onclick="switchTab('meds')">Meds</button>
+    <button class="tab-btn" data-tab="science" onclick="switchTab('science')">Stats</button>
+  </nav>
+
+  <!-- FRONTSIDA: IDAG-KORT (alltid synligt) -->
+  <div class="frontpage">
+    <div class="fp-tile">
+      <div class="fp-label">Ålder</div>
+      <div class="fp-value" id="fpAge">--</div>
+      <div class="fp-sub" id="fpAgeSub">Ange i Profil</div>
+    </div>
+    <div class="fp-tile">
+      <div class="fp-label">BMI</div>
+      <div class="fp-value" id="fpBmi">--</div>
+      <div class="fp-sub" id="fpBmiSub">Längd + vikt</div>
+    </div>
+    <div class="fp-tile">
+      <div class="fp-label">Streaks idag</div>
+      <div class="fp-value green" id="fpStreaks">0/0</div>
+      <div class="fp-sub" id="fpStreaksSub">Rutiner avklarade</div>
+    </div>
+  </div>
+
+  <!-- TAB 1: FASTA -->
+  <section id="tab-fasta" class="tab-panel active">
+    <div class="card accent-cyan">
+      <div class="card-header">
+        <span class="card-title">Fasta // Matfönster</span>
+        <span class="badge cyan" id="fastModeBadge">16:8 PROTOKOLL</span>
+      </div>
+      <div class="big-num cyan" id="fastTimerDisplay">00:00:00</div>
+      <div class="sub-stat" id="fastStatusText">Redo att starta fasta eller matfönster.</div>
+      <div class="progress-wrap"><div class="progress-bar" id="fastProgress"></div></div>
+
+      <div class="btn-row">
+        <button class="btn primary" onclick="startFast(16)">Starta 16:8 Fasta</button>
+        <button class="btn" onclick="startFast(18)">18:6</button>
+        <button class="btn" onclick="startFast(20)">20:4</button>
+        <button class="btn" onclick="startEatingWindow()">Fritt Start (Ätfönster 8h)</button>
+        <button class="btn danger" onclick="stopFast()">Stoppa</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn ghost sm" onclick="alarmFastDone()">⏰ Alarm när fastan är klar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Senaste Faste-pass</span>
+        <span class="badge" id="fastCountBadge">0 loggade</span>
+      </div>
+      <div class="chips" id="fastHistoryChips"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VATTEN -->
+  <section id="tab-vatten" class="tab-panel">
+    <div class="card accent-cyan">
+      <div class="card-header">
+        <span class="card-title">Hydration // Dagsmål</span>
+        <span class="badge cyan" id="waterPctBadge">0%</span>
+      </div>
+      <div class="big-num cyan"><span id="waterCurrent">0</span> <span style="font-size:1rem;color:var(--muted);">/ <span id="waterGoal">2500</span> ml</span></div>
+      <div class="sub-stat" id="waterFormulaText">Baserat på vikt (33 ml/kg).</div>
+      <div class="progress-wrap"><div class="progress-bar" id="waterProgress"></div></div>
+
+      <div class="btn-row">
+        <button class="btn primary" onclick="addWater(250)">+250 ml</button>
+        <button class="btn primary" onclick="addWater(330)">+330 ml</button>
+        <button class="btn primary" onclick="addWater(500)">+500 ml</button>
+        <button class="btn" onclick="addWater(750)">+750 ml</button>
+        <button class="btn ghost" onclick="undoWater()">Ångra</button>
+        <button class="btn danger sm" onclick="resetDailyWater()">Nollställ dag</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Hydration-påminnelse</span>
+        <span class="badge" id="waterAlarmBadge">AV</span>
+      </div>
+      <div class="sub-stat">Skickar ljudsignal var 60:e minut när påminnelsen är aktiv.</div>
+      <div class="btn-row">
+        <button class="btn" id="toggleWaterAlarmBtn" onclick="toggleWaterReminder()">Aktivera 60m-påminnelse</button>
+        <button class="btn ghost sm" onclick="alarmWaterNext()">⏰ Systemalarm 60 min</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: STEG & CARDIO -->
+  <section id="tab-steg" class="tab-panel">
+    <div class="card accent-cyan">
+      <div class="card-header">
+        <span class="card-title">Steg & Cardio</span>
+        <span class="badge cyan" id="stepsPctBadge">0%</span>
+      </div>
+      <div class="big-num cyan"><span id="stepsCurrent">0</span> <span style="font-size:1rem;color:var(--muted);">/ <span id="stepsGoal">10000</span> steg</span></div>
+      <div class="sub-stat" id="stepsSubText">Distans: 0.00 km // Aktiva kcal: 0 kcal // Pass: 0</div>
+      <div class="progress-wrap"><div class="progress-bar" id="stepsProgress"></div></div>
+
+      <div class="btn-row">
+        <button class="btn primary" onclick="addSteps(1000)">+1 000 steg</button>
+        <button class="btn primary" onclick="addSteps(2500)">+2 500 steg</button>
+        <button class="btn" onclick="logInclineWalk()">+Incline Walk (30m)</button>
+        <button class="btn ghost" onclick="undoSteps()">Ångra</button>
+      </div>
+
+      <div class="input-group">
+        <input type="number" id="customStepsInput" placeholder="Ange steg manuellt..." />
+        <button class="btn" onclick="setCustomSteps()">Sätt</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button class="btn ghost sm" onclick="alarmCardio(30)">⏰ Cardio 30m</button>
+        <button class="btn ghost sm" onclick="alarmCardio(45)">⏰ 45m</button>
+        <button class="btn ghost sm" onclick="alarmCardio(60)">⏰ 60m</button>
+      </div>
+    </div>
+
+    <!-- GYM-TIDER (rutor med alarm/påminnelse) -->
+    <div class="card accent-pink">
+      <div class="card-header">
+        <span class="card-title pink">Gym // Tider</span>
+        <span class="badge pink" id="gymCountBadge">0 tider</span>
+      </div>
+      <div class="sub-stat">Lägg in dina gymtider. Varje ruta får en påminnelse som ljuder med låst skärm (APK).</div>
+      <div class="input-group">
+        <input type="time" id="gymTimeInput" value="18:00" />
+        <input type="text" id="gymLabelInput" placeholder="Pass (t.ex. Push)" style="max-width:150px;" />
+        <button class="btn primary" onclick="addGymTime()">+ Lägg till</button>
+      </div>
+      <div class="grid-2" id="gymGrid" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- STRETCH / ÖVNINGAR (streak + 5 min timer) -->
+    <div class="streak-card" id="stretchCard">
+      <div class="card-header">
+        <span class="card-title">Stretch // Övningar</span>
+        <span class="badge" id="stretchBadge">EJ GJORD</span>
+      </div>
+      <div class="timer-display" id="stretchTimerDisplay">05:00</div>
+      <div class="sub-stat" id="stretchSubText">5 min stretch. Alarm ljuder vid 00:00.</div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="startStretchTimer()">Starta 5 min</button>
+        <button class="btn" onclick="completeStretchManual()">Logga klar</button>
+        <button class="btn danger sm" onclick="stopStretchTimer()">Stopp</button>
+        <button class="btn ghost sm" onclick="alarmStretch()">⏰ Alarm</button>
+      </div>
+      <div class="streak-dots" id="stretchDots"></div>
+      <div class="streak-days" id="stretchStreakText" style="margin-top:6px;">Streak: 0 dagar</div>
+    </div>
+
+    <!-- PULS (flyttad hit från egen flik) -->
+    <div class="card accent-pink" id="pulseCard">
+      <div class="card-header">
+        <span class="card-title pink">Puls // Cardio Zone</span>
+        <span class="badge pink" id="pulseZoneBadge">MÅL: ~150 BPM</span>
+      </div>
+      <div class="big-num pink"><span id="pulseCurrentDisplay">--</span> <span style="font-size:1rem;color:var(--muted);">BPM</span></div>
+      <div class="sub-stat" id="pulseRestingText">Vilopuls (HC): -- BPM // Senaste mätning: --</div>
+      <div class="sub-stat" id="pulseHcText">Puls hämtas automatiskt från Health Connect i APK:n.</div>
+
+      <div class="btn-row">
+        <button class="btn primary" id="tapPulseBtn" onclick="registerPulseTap()">TAPPA TAKT (4 tryck)</button>
+        <button class="btn ghost" onclick="resetPulseTap()">Nollställ tap</button>
+        <button class="btn" onclick="syncHealthConnect()">↻ Synka puls (HC)</button>
+      </div>
+
+      <div class="input-group">
+        <input type="number" id="manualPulseInput" placeholder="Logga BPM (t.ex. 148)..." />
+        <button class="btn primary" onclick="logManualPulse()">Logga BPM</button>
+      </div>
+      <div class="chips" id="pulseChips"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TAKE YOUR MEDS & RUTINER -->
+  <section id="tab-meds" class="tab-panel">
+    <div class="grid-2">
+      <!-- SOCKERFRI STREAK -->
+      <div class="card accent-pink">
+        <div class="card-header">
+          <span class="card-title pink">Sockerfri Streak</span>
+          <span class="badge pink" id="sugarPbBadge">PB: 0d</span>
+        </div>
+        <div class="big-num pink" id="sugarDaysDisplay">0 dagar</div>
+        <div class="sub-stat" id="sugarSubText">Håll linjen. Ingen skit.</div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="incrementSugarFree()">+1 Dag klar</button>
+          <button class="btn danger" id="sugarResetBtn" onclick="handleSugarReset()">Återställ</button>
+        </div>
+      </div>
+
+      <!-- KOFFEIN-KOLL -->
+      <div class="card accent-cyan">
+        <div class="card-header">
+          <span class="card-title">Energy Addict // Koffein</span>
+          <span class="badge cyan" id="caffeineActiveBadge">Aktivt: 0 mg</span>
+        </div>
+        <div class="big-num cyan"><span id="caffeineTodayMg">0</span> <span style="font-size:1rem;color:var(--muted);">mg idag</span></div>
+        <div class="sub-stat" id="caffeineSleepEst">Kvar vid läggdags: ~0 mg (halveringstid 5h)</div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="addCaffeine(180, 'Nocco/Monster')">+180 mg</button>
+          <button class="btn" onclick="addCaffeine(105, 'Red Bull/Kaffe')">+105 mg</button>
+          <button class="btn" onclick="addCaffeine(80, 'Espresso')">+80 mg</button>
+          <button class="btn ghost" onclick="undoCaffeine()">Ångra</button>
+        </div>
+      </div>
+
+      <!-- VIKT -->
+      <div class="card accent-cyan">
+        <div class="card-header">
+          <span class="card-title">Vikt</span>
+          <span class="badge" id="weightDiffBadge">0.0 kg</span>
+        </div>
+        <div class="big-num cyan"><span id="weightCurrentDisplay">--</span> <span style="font-size:1rem;color:var(--muted);">kg</span></div>
+        <div class="sub-stat" id="weightTotalDiffText">Total diff: 0.0 kg</div>
+        <div class="input-group">
+          <input type="number" step="0.1" id="weightInput" placeholder="Ny vikt (kg)" />
+          <button class="btn primary" onclick="logWeight()">Logga</button>
+          <button class="btn ghost" onclick="undoWeight()">Ångra</button>
+        </div>
+        <div class="chips" id="weightChips"></div>
+      </div>
+
+      <!-- MÅTT (MIDJA) -->
+      <div class="card accent-pink">
+        <div class="card-header">
+          <span class="card-title pink">Mått (Midja)</span>
+          <span class="badge" id="waistDiffBadge">0.0 cm</span>
+        </div>
+        <div class="big-num pink"><span id="waistCurrentDisplay">--</span> <span style="font-size:1rem;color:var(--muted);">cm</span></div>
+        <div class="sub-stat" id="waistWhtrText">WHtR: -- // Total diff: 0.0 cm</div>
+        <div class="input-group">
+          <input type="number" step="0.1" id="waistInput" placeholder="Midjemått (cm)" />
+          <button class="btn primary" onclick="logWaist()">Logga</button>
+          <button class="btn ghost" onclick="undoWaist()">Ångra</button>
+        </div>
+        <div class="chips" id="waistChips"></div>
+      </div>
+
+      <!-- MATLÅDA -->
+      <div class="card accent-green">
+        <div class="card-header">
+          <span class="card-title" style="color:var(--green);">Matlåda // Prepp</span>
+          <span class="badge" id="mealBoxTodayBadge">Idag: 0 ätna</span>
+        </div>
+        <div class="big-num green"><span id="mealBoxCount">0</span> <span style="font-size:1rem;color:var(--muted);">st i kyl/frys</span></div>
+        <div class="sub-stat" id="mealBoxSubText">Håll laddat så du slipper nödlösningar.</div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="eatMealBox()">Ät matlåda (-1)</button>
+          <button class="btn" onclick="changeMealBoxes(1)">+1</button>
+          <button class="btn" onclick="changeMealBoxes(3)">+3</button>
+          <button class="btn" onclick="changeMealBoxes(5)">+5</button>
+          <button class="btn ghost" onclick="undoMealBox()">Ångra</button>
+        </div>
+      </div>
+
+      <!-- PROTEIN SNABB-CHECK -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Protein Snabb-Check</span>
+          <span class="badge cyan" id="proteinPctBadge">0%</span>
+        </div>
+        <div class="big-num cyan"><span id="proteinCurrent">0</span> <span style="font-size:1rem;color:var(--muted);">/ <span id="proteinGoal">160</span> g</span></div>
+        <div class="progress-wrap"><div class="progress-bar" id="proteinProgress"></div></div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="addProtein(25)">+25 g</button>
+          <button class="btn primary" onclick="addProtein(30)">+30 g</button>
+          <button class="btn" onclick="addProtein(50)">+50 g</button>
+          <button class="btn ghost" onclick="undoProtein()">Ångra</button>
+        </div>
+      </div>
+
+      <!-- KALLDUSCH / COLD PLUNGE -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Kalldusch // Plunge</span>
+          <span class="badge cyan" id="coldStreakBadge">Streak: 0d</span>
+        </div>
+        <div class="big-num cyan" id="coldTimerDisplay">00:00</div>
+        <div class="sub-stat" id="coldSubText">Välj tid och kör. Ljudsignal vid 00:00.</div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="startColdTimer(30)">30s</button>
+          <button class="btn primary" onclick="startColdTimer(60)">60s</button>
+          <button class="btn primary" onclick="startColdTimer(120)">2m</button>
+          <button class="btn" onclick="completeColdManual()">Logga klar</button>
+          <button class="btn danger sm" onclick="stopColdTimer()">Stopp</button>
+        </div>
+      </div>
+
+      <!-- KREATIN & LÄGGDAGS / SKÄRMSTOPP -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Kreatin & Läggdags</span>
+          <span class="badge" id="creatineBadge">Ej tagen</span>
+        </div>
+        <div class="sub-stat" id="bedtimeStatusText">Läggdags: 23:00 // Skärmstopp: 22:15</div>
+        <div class="sub-stat" id="hcSleepInlineText">HC Sömn senaste natt: --</div>
+        <div class="btn-row">
+          <button class="btn primary" id="creatineBtn" onclick="toggleCreatine()">Kreatin 5g (Streak: <span id="creatineStreak">0</span>d)</button>
+        </div>
+        <div class="input-group">
+          <input type="time" id="bedtimeInput" value="23:00" onchange="updateBedtime()" />
+          <button class="btn sm" onclick="checkScreenCutoff()">Kolla skärmstopp</button>
+          <button class="btn sm ghost" onclick="alarmBedtime()">⏰ Läggdags-alarm</button>
+        </div>
+      </div>
+
+      <!-- BORSTA TÄNDERNA (2 min timer + streak) -->
+      <div class="streak-card" id="teethCard">
+        <div class="card-header">
+          <span class="card-title">Borsta Tänderna</span>
+          <span class="badge" id="teethBadge">EJ GJORD</span>
+        </div>
+        <div class="timer-display" id="teethTimerDisplay">02:00</div>
+        <div class="sub-stat" id="teethSubText">2 min timer. Alarm ljuder vid 00:00.</div>
+        <div class="btn-row">
+          <button class="btn primary" onclick="startTeethTimer()">Starta 2 min</button>
+          <button class="btn" onclick="completeTeethManual()">Logga klar</button>
+          <button class="btn danger sm" onclick="stopTeethTimer()">Stopp</button>
+          <button class="btn ghost sm" onclick="alarmTeeth()">⏰ Alarm</button>
+        </div>
+        <div class="streak-dots" id="teethDots"></div>
+        <div class="streak-days" id="teethStreakText" style="margin-top:6px;">Streak: 0 dagar</div>
+      </div>
+
+      <!-- MEDICIN (streak) -->
+      <div class="streak-card" id="medsCard">
+        <div class="card-header">
+          <span class="card-title">Medicin</span>
+          <span class="badge" id="medsBadge">EJ TAGEN</span>
+        </div>
+        <div class="streak-flame" id="medsStreakNum">0</div>
+        <div class="streak-days">dagar i rad</div>
+        <div class="sub-stat" id="medsSubText" style="margin-top:6px;">Klockslag för påminnelse.</div>
+        <div class="input-group">
+          <input type="time" id="medsTimeInput" value="08:00" onchange="updateMedsTime()" />
+          <button class="btn sm ghost" onclick="alarmMeds()">⏰ Alarm</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="medsToggleBtn" onclick="toggleMeds()">Ta medicin</button>
+        </div>
+        <div class="streak-dots" id="medsDots"></div>
+      </div>
+
+      <!-- VITAMINER (streak) -->
+      <div class="streak-card" id="vitaminsCard">
+        <div class="card-header">
+          <span class="card-title">Vitaminer</span>
+          <span class="badge" id="vitaminsBadge">EJ TAGNA</span>
+        </div>
+        <div class="streak-flame" id="vitaminsStreakNum">0</div>
+        <div class="streak-days">dagar i rad</div>
+        <div class="sub-stat" id="vitaminsSubText" style="margin-top:6px;">Klockslag för påminnelse.</div>
+        <div class="input-group">
+          <input type="time" id="vitaminsTimeInput" value="08:00" onchange="updateVitaminsTime()" />
+          <button class="btn sm ghost" onclick="alarmVitamins()">⏰ Alarm</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="vitaminsToggleBtn" onclick="toggleVitamins()">Ta vitaminer</button>
+        </div>
+        <div class="streak-dots" id="vitaminsDots"></div>
+      </div>
+
+      <!-- SMÖRJA (streak) -->
+      <div class="streak-card" id="lotionCard">
+        <div class="card-header">
+          <span class="card-title">Smörja // Ansiktskräm</span>
+          <span class="badge" id="lotionBadge">EJ GJORD</span>
+        </div>
+        <div class="streak-flame" id="lotionStreakNum">0</div>
+        <div class="streak-days">dagar i rad</div>
+        <div class="sub-stat" id="lotionSubText" style="margin-top:6px;">Smörj ansiktet med kräm.</div>
+        <div class="btn-row">
+          <button class="btn primary" id="lotionToggleBtn" onclick="toggleLotion()">Smörj ansiktet</button>
+          <button class="btn ghost sm" onclick="alarmLotion()">⏰ Alarm</button>
+        </div>
+        <div class="streak-dots" id="lotionDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SCIENCE STATS & HEALTH CONNECT -->
+  <section id="tab-science" class="tab-panel">
+    <div class="card accent-cyan">
+      <div class="card-header">
+        <span class="card-title">Health Connect // Sync</span>
+        <span class="badge cyan" id="hcLastSyncBadge">Ej synkad</span>
+      </div>
+      <div class="sub-stat">Hämtar Steg, Distans, Aktiva kcal, Träningspass, Vikt, Muskelmassa, BMR, Puls, Vilopuls & Sömn.</div>
+      <div class="btn-row">
+        <button class="btn primary" onclick="syncHealthConnect()">Synka Health Connect nu</button>
+      </div>
+    </div>
+
+    <div class="card accent-pink">
+      <div class="card-header">
+        <span class="card-title pink">For Science. // Analys & Korrelation</span>
+        <span class="badge">LIVE DATA</span>
+      </div>
+      <div class="stat-list" id="scienceStatsList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Data & Backup</span>
+        <span class="badge">LOCALSTORAGE</span>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="exportDataJson()">Exportera JSON-backup</button>
+        <button class="btn danger" onclick="factoryReset()">Radera all data</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ONBOARDING / PROFILE MODAL -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal-box">
+    <h2>you MONSTER // Setup</h2>
+    <p class="sub-stat">Ställ in basvärden för vattenmål, proteinmål, WHtR och "For Science."-beräkningar.</p>
+    <div class="field-block">
+      <label for="profHeight">height: (cm)</label>
+      <input type="number" id="profHeight" placeholder="180" />
+    </div>
+    <div class="field-block">
+      <label for="profAge">age: (år)</label>
+      <input type="number" id="profAge" placeholder="30" />
+    </div>
+    <div class="field-block">
+      <label for="profWeight">weight: (kg)</label>
+      <input type="number" step="0.1" id="profWeight" placeholder="85.0" />
+    </div>
+    <div class="field-block">
+      <label for="profWaist">waist: (cm)</label>
+      <input type="number" step="0.1" id="profWaist" placeholder="90.0" />
+    </div>
+    <div class="field-block">
+      <label for="profStepGoal">Dagligt stegmål:</label>
+      <input type="number" id="profStepGoal" placeholder="10000" />
+    </div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn primary" onclick="saveProfile()">Spara & Kör</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastBanner"></div>
+
+<script>
+  const STORAGE_KEY = 'you_monster_v2026_12';
+
+  /* ============================================================
+     NATIVE BRIDGE — Capacitor (Android)
+     Finns bara i APK:n. I webbläsaren returnerar allt false/null
+     och appen faller tillbaka på sina vanliga webbvägar.
+     ============================================================ */
+  const Native = {
+    plugin() {
+      try {
+        return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.YouMonster) || null;
+      } catch (e) { return null; }
+    },
+    get available() { return !!this.plugin(); },
+    async setAlarm(hour, minute, label) {
+      const p = this.plugin();
+      if (!p) return false;
+      try { const r = await p.setAlarm({ hour, minute, label }); return !!(r && r.ok); }
+      catch (e) { return false; }
+    },
+    async setAlarmIn(minutes, label) {
+      const p = this.plugin();
+      if (!p) return false;
+      try { const r = await p.setAlarmIn({ minutes, label }); return !!(r && r.ok); }
+      catch (e) { return false; }
+    },
+    async requestHealthPermission() {
+      const p = this.plugin();
+      if (!p) return false;
+      try { const r = await p.requestHealthPermission(); return !!(r && r.granted); }
+      catch (e) { return false; }
+    },
+    async getHealthSnapshot() {
+      const p = this.plugin();
+      if (!p) return null;
+      try { return await p.getHealthSnapshot(); }
+      catch (e) { return null; }
+    }
+  };
+
+  /* Sätt ett systemalarm på ett klockslag. Faller tillbaka på en
+     webbläsarnotis om appen körs i webbläsaren. */
+  async function setSystemAlarm(hour, minute, label) {
+    const ok = await Native.setAlarm(hour, minute, label);
+    if (ok) { showToast('Systemalarm satt: ' + label); return true; }
+    if (!Native.available) {
+      showToast('Alarm: ' + label + ' (webb — ljuder bara med fliken öppen)');
+    }
+    return false;
+  }
+
+  async function setSystemAlarmIn(minutes, label) {
+    const ok = await Native.setAlarmIn(minutes, label);
+    if (ok) { showToast('Systemalarm om ' + minutes + ' min: ' + label); return true; }
+    if (!Native.available) {
+      showToast('Påminnelse om ' + minutes + ' min (webb)');
+    }
+    return false;
+  }
+
+  const defaultState = {
+    profile: {
+      configured: false,
+      heightCm: 180,
+      age: null,
+      startWeight: null,
+      startWaist: null,
+      stepGoal: 10000,
+      bedtime: '23:00'
+    },
+    todayKey: new Date().toISOString().slice(0, 10),
+    fast: {
+      active: false,
+      mode: '16:8',
+      startTs: null,
+      targetHours: 16,
+      history: []
+    },
+    water: {
+      ml: 0,
+      history: [],
+      reminderActive: false
+    },
+    steps: {
+      count: 0,
+      distanceKm: 0,
+      activeKcal: 0,
+      workouts: 0,
+      history: []
+    },
+    sugar: {
+      streak: 0,
+      pb: 0,
+      confirmReset: false
+    },
+    caffeine: {
+      entries: []
+    },
+    weight: {
+      logs: []
+    },
+    waist: {
+      logs: []
+    },
+    mealBoxes: {
+      stock: 0,
+      eatenToday: 0,
+      undoStack: []
+    },
+    protein: {
+      grams: 0,
+      history: []
+    },
+    cold: {
+      streak: 0,
+      lastDoneDate: null
+    },
+    creatine: {
+      takenToday: false,
+      streak: 0
+    },
+    teeth: {
+      doneToday: false,
+      streak: 0,
+      lastDoneDate: null,
+      time: '22:00'
+    },
+    meds: {
+      takenToday: false,
+      streak: 0,
+      lastDoneDate: null,
+      time: '08:00'
+    },
+    vitamins: {
+      takenToday: false,
+      streak: 0,
+      lastDoneDate: null,
+      time: '08:00'
+    },
+    lotion: {
+      doneToday: false,
+      streak: 0,
+      lastDoneDate: null
+    },
+    stretch: {
+      doneToday: false,
+      streak: 0,
+      lastDoneDate: null
+    },
+    gym: {
+      times: []
+    },
+    pulse: {
+      latest: null,
+      resting: 58,
+      logs: []
+    },
+    healthConnect: {
+      lastSync: null,
+      leanBodyMass: null,
+      bmr: null,
+      sleepMinutes: null
+    }
+  };
+
+  let state = loadState();
+  let fastInterval = null;
+  let coldInterval = null;
+  let coldRemaining = 0;
+  let teethInterval = null;
+  let teethRemaining = 120;
+  let stretchInterval = null;
+  let stretchRemaining = 300;
+  let waterReminderInterval = null;
+  let pulseTaps = [];
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      const parsed = JSON.parse(raw);
+      return deepMerge(structuredClone(defaultState), parsed);
+    } catch (e) {
+      return structuredClone(defaultState);
+    }
+  }
+
+  function deepMerge(target, source) {
+    for (const key in source) {
+      if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
+        if (!target[key]) target[key] = {};
+        deepMerge(target[key], source[key]);
+      } else {
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function checkDayRollover() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.todayKey !== today) {
+      state.todayKey = today;
+      state.water.ml = 0;
+      state.water.history = [];
+      state.steps.count = 0;
+      state.steps.distanceKm = 0;
+      state.steps.activeKcal = 0;
+      state.steps.workouts = 0;
+      state.steps.history = [];
+      state.caffeine.entries = state.caffeine.entries.filter(e => Date.now() - e.ts < 36 * 3600 * 1000);
+      state.mealBoxes.eatenToday = 0;
+      state.protein.grams = 0;
+      state.protein.history = [];
+      state.creatine.takenToday = false;
+      state.teeth.doneToday = false;
+      state.meds.takenToday = false;
+      state.vitamins.takenToday = false;
+      state.lotion.doneToday = false;
+      state.stretch.doneToday = false;
+      breakMissedStreaks(today);
+      saveState();
+    }
+  }
+
+  /* Streak-brytning: om en rutin inte gjordes igår nollställs sviten.
+     Körs vid dygnsbyte och gäller de rutiner som loggar ett datum. */
+  function breakMissedStreaks(today) {
+    const y = new Date(today + 'T00:00:00');
+    y.setDate(y.getDate() - 1);
+    const yesterday = y.toISOString().slice(0, 10);
+    ['teeth', 'meds', 'vitamins', 'lotion', 'stretch', 'cold'].forEach(k => {
+      const m = state[k];
+      if (!m || typeof m.streak !== 'number') return;
+      if (m.lastDoneDate && m.lastDoneDate !== today && m.lastDoneDate !== yesterday) {
+        m.streak = 0;
+      }
+    });
+  }
+
+  /* Gemensam loggning för en streak-rutin: sätter dagens flagga och
+     ökar sviten en gång per dag. */
+  function logStreak(moduleKey, label) {
+    const m = state[moduleKey];
+    const today = new Date().toISOString().slice(0, 10);
+    if (m.lastDoneDate === today) {
+      showToast(label + ' redan loggad idag');
+      return false;
+    }
+    m.streak = (m.streak || 0) + 1;
+    m.lastDoneDate = today;
+    if ('doneToday' in m) m.doneToday = true;
+    if ('takenToday' in m) m.takenToday = true;
+    saveState();
+    renderMeds();
+    renderFrontpage();
+    showToast(label + ' loggad! Streak: ' + m.streak + ' dagar');
+    return true;
+  }
+
+  /* Ångra dagens loggning (tar bort en dag från sviten). */
+  function undoStreak(moduleKey, label) {
+    const m = state[moduleKey];
+    const today = new Date().toISOString().slice(0, 10);
+    if (m.lastDoneDate !== today) {
+      showToast('Inget att ångra för ' + label);
+      return;
+    }
+    m.streak = Math.max(0, (m.streak || 0) - 1);
+    m.lastDoneDate = null;
+    if ('doneToday' in m) m.doneToday = false;
+    if ('takenToday' in m) m.takenToday = false;
+    saveState();
+    renderMeds();
+    renderFrontpage();
+    showToast(label + ' ångrad');
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toastBanner');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  function playAlarmTone(profileOverride) {
+    const profile = profileOverride || document.getElementById('soundProfile').value;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (profile === 'cyber') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(1040, now + 0.18);
+        osc.frequency.exponentialRampToValueAtTime(660, now + 0.36);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        osc.start(now);
+        osc.stop(now + 0.44);
+      } else if (profile === 'flatline') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.start(now);
+        osc.stop(now + 0.56);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(740, now);
+        osc.frequency.setValueAtTime(980, now + 0.16);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      }
+    } catch (e) {}
+  }
+
+  function testAlarmSound() {
+    playAlarmTone();
+    showToast('Alarm-ljud testat (' + document.getElementById('soundProfile').value + ')');
+  }
+
+  /* ---------- Systemalarm (native) ---------- */
+
+  // Alarm när fastan är klar: räknar ut hur många minuter som återstår
+  // av det valda fastefönstret och sätter ett systemalarm.
+  async function alarmFastDone() {
+    if (!state.fast.active || !state.fast.startTs) {
+      showToast('Starta en fasta först');
+      return;
+    }
+    const targetMs = state.fast.targetHours * 3600000;
+    const elapsedMs = Date.now() - state.fast.startTs;
+    const remainingMin = Math.max(1, Math.round((targetMs - elapsedMs) / 60000));
+    await setSystemAlarmIn(remainingMin, 'Fasta klar (' + state.fast.mode + ')');
+  }
+
+  async function alarmWaterNext() {
+    await setSystemAlarmIn(60, 'Drick vatten');
+  }
+
+  async function alarmCardio(minutes) {
+    await setSystemAlarmIn(minutes, 'Cardio ' + minutes + ' min klar');
+  }
+
+  async function alarmBedtime() {
+    const [hh, mm] = (state.profile.bedtime || '23:00').split(':').map(Number);
+    await setSystemAlarm(hh, mm, 'Läggdags');
+  }
+
+  // Generisk alarmknapp för med-rutorna (klockslag från ett time-fält).
+  async function alarmAtInput(inputId, label) {
+    const el = document.getElementById(inputId);
+    if (!el || !el.value) { showToast('Ange ett klockslag först'); return; }
+    const [hh, mm] = el.value.split(':').map(Number);
+    await setSystemAlarm(hh, mm, label);
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+    renderAll();
+  }
+
+  function openProfileModal() {
+    document.getElementById('profHeight').value = state.profile.heightCm || 180;
+    document.getElementById('profAge').value = state.profile.age || '';
+    const latestW = getLatestWeight();
+    const latestWaist = getLatestWaist();
+    document.getElementById('profWeight').value = latestW || '';
+    document.getElementById('profWaist').value = latestWaist || '';
+    document.getElementById('profStepGoal').value = state.profile.stepGoal || 10000;
+    document.getElementById('profileModal').classList.add('open');
+  }
+
+  function saveProfile() {
+    const h = parseFloat(document.getElementById('profHeight').value) || 180;
+    const age = parseInt(document.getElementById('profAge').value, 10);
+    const w = parseFloat(document.getElementById('profWeight').value);
+    const waist = parseFloat(document.getElementById('profWaist').value);
+    const sg = parseInt(document.getElementById('profStepGoal').value, 10) || 10000;
+
+    state.profile.heightCm = h;
+    state.profile.stepGoal = sg;
+    state.profile.configured = true;
+    if (!isNaN(age) && age > 0 && age < 130) state.profile.age = age;
+
+    const today = new Date().toISOString().slice(0, 10);
+    if (!isNaN(w) && w > 20) {
+      if (!state.profile.startWeight) state.profile.startWeight = w;
+      if (state.weight.logs.length === 0) state.weight.logs.push({ date: today, val: w });
+    }
+    if (!isNaN(waist) && waist > 30) {
+      if (!state.profile.startWaist) state.profile.startWaist = waist;
+      if (state.waist.logs.length === 0) state.waist.logs.push({ date: today, val: waist });
+    }
+
+    saveState();
+    document.getElementById('profileModal').classList.remove('open');
+    renderAll();
+    showToast('Profil sparad // For Science.');
+  }
+
+  function startFast(hours) {
+    state.fast.active = true;
+    state.fast.mode = hours + ':' + (24 - hours);
+    state.fast.targetHours = hours;
+    state.fast.startTs = Date.now();
+    saveState();
+    renderFast();
+    showToast('Fasta startad: ' + state.fast.mode);
+  }
+
+  function startEatingWindow() {
+    state.fast.active = true;
+    state.fast.mode = 'ÄTFÖNSTER';
+    state.fast.targetHours = 8;
+    state.fast.startTs = Date.now();
+    saveState();
+    renderFast();
+    showToast('Ätfönster (8h) startat');
+  }
+
+  function stopFast() {
+    if (!state.fast.active || !state.fast.startTs) return;
+    const elapsedHrs = ((Date.now() - state.fast.startTs) / 3600000).toFixed(1);
+    state.fast.history.unshift(`${state.fast.mode} (${elapsedHrs}h)`);
+    state.fast.history = state.fast.history.slice(0, 10);
+    state.fast.active = false;
+    state.fast.startTs = null;
+    saveState();
+    renderFast();
+    showToast('Pass avslutat & loggat: ' + elapsedHrs + 'h');
+  }
+
+  function renderFast() {
+    document.getElementById('fastModeBadge').textContent = state.fast.mode + ' PROTOKOLL';
+    document.getElementById('fastCountBadge').textContent = state.fast.history.length + ' loggade';
+    const chips = document.getElementById('fastHistoryChips');
+    chips.innerHTML = state.fast.history.length
+      ? state.fast.history.map(item => `<span class="chip">${item}</span>`).join('')
+      : '<span class="chip">Inga avslutade pass ännu</span>';
+
+    if (!state.fast.active || !state.fast.startTs) {
+      document.getElementById('fastTimerDisplay').textContent = '00:00:00';
+      document.getElementById('fastStatusText').textContent = 'Redo att starta fasta eller matfönster.';
+      document.getElementById('fastProgress').style.width = '0%';
+      return;
+    }
+
+    const elapsedMs = Date.now() - state.fast.startTs;
+    const targetMs = state.fast.targetHours * 3600 * 1000;
+    const pct = Math.min(100, (elapsedMs / targetMs) * 100);
+    document.getElementById('fastProgress').style.width = pct.toFixed(1) + '%';
+
+    const totalSec = Math.floor(elapsedMs / 1000);
+    const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const s = String(totalSec % 60).padStart(2, '0');
+    document.getElementById('fastTimerDisplay').textContent = `${h}:${m}:${s}`;
+
+    const endTime = new Date(state.fast.startTs + targetMs);
+    const endStr = endTime.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('fastStatusText').textContent =
+      elapsedMs >= targetMs
+        ? `MÅL UPPNÅTT (${state.fast.targetHours}h)! Klart sedan kl ${endStr}.`
+        : `Mål: ${state.fast.targetHours}h (${pct.toFixed(0)}%) // Klart kl ${endStr}`;
+  }
+
+  function getWaterGoal() {
+    const w = getLatestWeight() || 80;
+    return Math.round(w * 33);
+  }
+
+  function addWater(ml) {
+    state.water.ml += ml;
+    state.water.history.push(ml);
+    saveState();
+    renderWater();
+    showToast(`+${ml} ml vatten`);
+  }
+
+  function undoWater() {
+    if (!state.water.history.length) return;
+    const last = state.water.history.pop();
+    state.water.ml = Math.max(0, state.water.ml - last);
+    saveState();
+    renderWater();
+    showToast(`Ångrade -${last} ml`);
+  }
+
+  function resetDailyWater() {
+    state.water.ml = 0;
+    state.water.history = [];
+    saveState();
+    renderWater();
+  }
+
+  function toggleWaterReminder() {
+    state.water.reminderActive = !state.water.reminderActive;
+    saveState();
+    setupWaterReminder();
+    renderWater();
+  }
+
+  function setupWaterReminder() {
+    clearInterval(waterReminderInterval);
+    if (state.water.reminderActive) {
+      waterReminderInterval = setInterval(() => {
+        playAlarmTone();
+        showToast('HYDRATION CHECK // Drick ett glas vatten!');
+      }, 60 * 60 * 1000);
+    }
+  }
+
+  function renderWater() {
+    const goal = getWaterGoal();
+    const pct = Math.min(100, Math.round((state.water.ml / goal) * 100));
+    document.getElementById('waterCurrent').textContent = state.water.ml;
+    document.getElementById('waterGoal').textContent = goal;
+    document.getElementById('waterPctBadge').textContent = pct + '%';
+    document.getElementById('waterProgress').style.width = pct + '%';
+    document.getElementById('waterAlarmBadge').textContent = state.water.reminderActive ? 'AKTIV (60m)' : 'AV';
+    document.getElementById('toggleWaterAlarmBtn').textContent = state.water.reminderActive
+      ? 'Stäng av 60m-påminnelse'
+      : 'Aktivera 60m-påminnelse';
+  }
+
+  function addSteps(n) {
+    state.steps.history.push({
+      steps: state.steps.count,
+      dist: state.steps.distanceKm,
+      kcal: state.steps.activeKcal,
+      workouts: state.steps.workouts
+    });
+    state.steps.count += n;
+    state.steps.distanceKm = +(state.steps.count * 0.00076).toFixed(2);
+    state.steps.activeKcal += Math.round(n * 0.045);
+    saveState();
+    renderSteps();
+    showToast(`+${n} steg`);
+  }
+
+  function logInclineWalk() {
+    state.steps.history.push({
+      steps: state.steps.count,
+      dist: state.steps.distanceKm,
+      kcal: state.steps.activeKcal,
+      workouts: state.steps.workouts
+    });
+    state.steps.count += 3400;
+    state.steps.distanceKm = +(state.steps.distanceKm + 2.6).toFixed(2);
+    state.steps.activeKcal += 280;
+    state.steps.workouts += 1;
+    saveState();
+    renderSteps();
+    showToast('Incline Walk (30m) loggad (+280 kcal)');
+  }
+
+  function setCustomSteps() {
+    const val = parseInt(document.getElementById('customStepsInput').value, 10);
+    if (isNaN(val) || val < 0) return;
+    state.steps.history.push({
+      steps: state.steps.count,
+      dist: state.steps.distanceKm,
+      kcal: state.steps.activeKcal,
+      workouts: state.steps.workouts
+    });
+    state.steps.count = val;
+    state.steps.distanceKm = +(val * 0.00076).toFixed(2);
+    saveState();
+    document.getElementById('customStepsInput').value = '';
+    renderSteps();
+  }
+
+  function undoSteps() {
+    if (!state.steps.history.length) return;
+    const prev = state.steps.history.pop();
+    state.steps.count = prev.steps;
+    state.steps.distanceKm = prev.dist;
+    state.steps.activeKcal = prev.kcal;
+    state.steps.workouts = prev.workouts;
+    saveState();
+    renderSteps();
+    showToast('Steg/cardio ångrat');
+  }
+
+  function renderSteps() {
+    const goal = state.profile.stepGoal || 10000;
+    const pct = Math.min(100, Math.round((state.steps.count / goal) * 100));
+    document.getElementById('stepsCurrent').textContent = state.steps.count.toLocaleString('sv-SE');
+    document.getElementById('stepsGoal').textContent = goal.toLocaleString('sv-SE');
+    document.getElementById('stepsPctBadge').textContent = pct + '%';
+    document.getElementById('stepsProgress').style.width = pct + '%';
+    document.getElementById('stepsSubText').textContent =
+      `Distans: ${state.steps.distanceKm.toFixed(2)} km // Aktiva kcal: ${state.steps.activeKcal} kcal // Pass: ${state.steps.workouts}`;
+  }
+
+  function incrementSugarFree() {
+    state.sugar.streak += 1;
+    if (state.sugar.streak > state.sugar.pb) {
+      state.sugar.pb = state.sugar.streak;
+    }
+    state.sugar.confirmReset = false;
+    saveState();
+    renderMeds();
+    showToast(`Sockerfri dag ${state.sugar.streak} loggad!`);
+  }
+
+  function handleSugarReset() {
+    const btn = document.getElementById('sugarResetBtn');
+    if (!state.sugar.confirmReset) {
+      state.sugar.confirmReset = true;
+      btn.textContent = 'Säker? Klicka igen';
+      setTimeout(() => {
+        state.sugar.confirmReset = false;
+        if (document.getElementById('sugarResetBtn')) {
+          document.getElementById('sugarResetBtn').textContent = 'Återställ';
+        }
+      }, 3500);
+      return;
+    }
+    state.sugar.streak = 0;
+    state.sugar.confirmReset = false;
+    btn.textContent = 'Återställ';
+    saveState();
+    renderMeds();
+    showToast('Sockerfri streak nollställd.');
+  }
+
+  function addCaffeine(mg, label) {
+    state.caffeine.entries.push({ ts: Date.now(), mg, label });
+    saveState();
+    renderMeds();
+    showToast(`+${mg} mg koffein (${label})`);
+  }
+
+  function undoCaffeine() {
+    if (!state.caffeine.entries.length) return;
+    const removed = state.caffeine.entries.pop();
+    saveState();
+    renderMeds();
+    showToast(`Ångrade -${removed.mg} mg`);
+  }
+
+  function getActiveCaffeineAt(targetTs) {
+    const halfLifeMs = 5 * 3600 * 1000;
+    let total = 0;
+    for (const e of state.caffeine.entries) {
+      if (targetTs >= e.ts) {
+        const dt = targetTs - e.ts;
+        total += e.mg * Math.pow(0.5, dt / halfLifeMs);
+      }
+    }
+    return Math.round(total);
+  }
+
+  function getTodayCaffeineTotal() {
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    return state.caffeine.entries
+      .filter(e => e.ts >= startOfDay.getTime())
+      .reduce((acc, e) => acc + e.mg, 0);
+  }
+
+  function getNextBedtimeTs() {
+    const [hh, mm] = (state.profile.bedtime || '23:00').split(':').map(Number);
+    const d = new Date();
+    d.setHours(hh, mm, 0, 0);
+    if (d.getTime() < Date.now()) d.setDate(d.getDate() + 1);
+    return d.getTime();
+  }
+
+  function getLatestWeight() {
+    if (!state.weight.logs.length) return null;
+    return state.weight.logs[state.weight.logs.length - 1].val;
+  }
+
+  function logWeight() {
+    const val = parseFloat(document.getElementById('weightInput').value);
+    if (isNaN(val) || val < 25 || val > 350) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (!state.profile.startWeight) state.profile.startWeight = val;
+    state.weight.logs.push({ date: today, val: +val.toFixed(1) });
+    document.getElementById('weightInput').value = '';
+    saveState();
+    renderMeds();
+    renderWater();
+    showToast(`Vikt loggad: ${val.toFixed(1)} kg`);
+  }
+
+  function undoWeight() {
+    if (!state.weight.logs.length) return;
+    state.weight.logs.pop();
+    saveState();
+    renderMeds();
+    renderWater();
+    showToast('Senaste vikt borttagen');
+  }
+
+  function getLatestWaist() {
+    if (!state.waist.logs.length) return null;
+    return state.waist.logs[state.waist.logs.length - 1].val;
+  }
+
+  function logWaist() {
+    const val = parseFloat(document.getElementById('waistInput').value);
+    if (isNaN(val) || val < 35 || val > 250) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (!state.profile.startWaist) state.profile.startWaist = val;
+    state.waist.logs.push({ date: today, val: +val.toFixed(1) });
+    document.getElementById('waistInput').value = '';
+    saveState();
+    renderMeds();
+    showToast(`Midjemått loggat: ${val.toFixed(1)} cm`);
+  }
+
+  function undoWaist() {
+    if (!state.waist.logs.length) return;
+    state.waist.logs.pop();
+    saveState();
+    renderMeds();
+    showToast('Senaste midjemått borttaget');
+  }
+
+  function changeMealBoxes(delta) {
+    state.mealBoxes.undoStack.push({
+      stock: state.mealBoxes.stock,
+      eatenToday: state.mealBoxes.eatenToday
+    });
+    state.mealBoxes.stock = Math.max(0, state.mealBoxes.stock + delta);
+    saveState();
+    renderMeds();
+    showToast(`Matlådor i lager: ${state.mealBoxes.stock} st`);
+  }
+
+  function eatMealBox() {
+    if (state.mealBoxes.stock <= 0) {
+      showToast('Inga matlådor kvar i lagret – dags att preppa!');
+      return;
+    }
+    state.mealBoxes.undoStack.push({
+      stock: state.mealBoxes.stock,
+      eatenToday: state.mealBoxes.eatenToday
+    });
+    state.mealBoxes.stock -= 1;
+    state.mealBoxes.eatenToday += 1;
+    saveState();
+    renderMeds();
+    showToast(`Matlåda uppäten! (${state.mealBoxes.stock} st kvar)`);
+  }
+
+  function undoMealBox() {
+    if (!state.mealBoxes.undoStack.length) return;
+    const prev = state.mealBoxes.undoStack.pop();
+    state.mealBoxes.stock = prev.stock;
+    state.mealBoxes.eatenToday = prev.eatenToday;
+    saveState();
+    renderMeds();
+    showToast('Matlåde-ändring ångrad');
+  }
+
+  function getProteinGoal() {
+    const w = getLatestWeight() || 80;
+    return Math.round(w * 2.0);
+  }
+
+  function addProtein(g) {
+    state.protein.grams += g;
+    state.protein.history.push(g);
+    saveState();
+    renderMeds();
+    showToast(`+${g}g protein`);
+  }
+
+  function undoProtein() {
+    if (!state.protein.history.length) return;
+    const last = state.protein.history.pop();
+    state.protein.grams = Math.max(0, state.protein.grams - last);
+    saveState();
+    renderMeds();
+    showToast(`Ångrade -${last}g protein`);
+  }
+
+  function startColdTimer(sec) {
+    clearInterval(coldInterval);
+    coldRemaining = sec;
+    updateColdDisplay();
+    coldInterval = setInterval(() => {
+      coldRemaining -= 1;
+      updateColdDisplay();
+      if (coldRemaining <= 0) {
+        clearInterval(coldInterval);
+        playAlarmTone();
+        completeColdManual();
+      }
+    }, 1000);
+  }
+
+  function stopColdTimer() {
+    clearInterval(coldInterval);
+    coldRemaining = 0;
+    document.getElementById('coldTimerDisplay').textContent = '00:00';
+  }
+
+  function updateColdDisplay() {
+    const m = String(Math.floor(coldRemaining / 60)).padStart(2, '0');
+    const s = String(coldRemaining % 60).padStart(2, '0');
+    document.getElementById('coldTimerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function completeColdManual() {
+    const today = new Date().toISOString().slice(0, 10);
+    if (state.cold.lastDoneDate !== today) {
+      state.cold.streak += 1;
+      state.cold.lastDoneDate = today;
+      saveState();
+    }
+    renderMeds();
+    showToast(`Kalldusch klar! Streak: ${state.cold.streak} dagar`);
+  }
+
+  function toggleCreatine() {
+    if (!state.creatine.takenToday) {
+      state.creatine.takenToday = true;
+      state.creatine.streak += 1;
+      showToast('Kreatin 5g loggat!');
+    } else {
+      state.creatine.takenToday = false;
+      state.creatine.streak = Math.max(0, state.creatine.streak - 1);
+      showToast('Kreatin avbockat');
+    }
+    saveState();
+    renderMeds();
+  }
+
+  /* ===== v5: BORSTA TÄNDERNA (2 min timer + streak) ===== */
+  function startTeethTimer() {
+    clearInterval(teethInterval);
+    teethRemaining = 120;
+    updateTeethDisplay();
+    const el = document.getElementById('teethTimerDisplay');
+    el.className = 'timer-display running';
+    teethInterval = setInterval(() => {
+      teethRemaining -= 1;
+      updateTeethDisplay();
+      if (teethRemaining <= 0) {
+        clearInterval(teethInterval);
+        playAlarmTone();
+        document.getElementById('teethTimerDisplay').className = 'timer-display done';
+        completeTeethManual();
+      }
+    }, 1000);
+  }
+
+  function stopTeethTimer() {
+    clearInterval(teethInterval);
+    teethRemaining = 120;
+    const el = document.getElementById('teethTimerDisplay');
+    el.textContent = '02:00';
+    el.className = 'timer-display';
+  }
+
+  function updateTeethDisplay() {
+    const m = String(Math.floor(Math.max(0, teethRemaining) / 60)).padStart(2, '0');
+    const s = String(Math.max(0, teethRemaining) % 60).padStart(2, '0');
+    document.getElementById('teethTimerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function completeTeethManual() {
+    logStreak('teeth', 'Borsta tänderna');
+  }
+
+  async function alarmTeeth() {
+    const [h, m] = (state.teeth.time || '22:00').split(':').map(Number);
+    await setSystemAlarm(h, m, 'Borsta tänderna');
+  }
+
+  /* ===== v5: MEDICIN (streak) ===== */
+  function toggleMeds() {
+    if (state.meds.takenToday) { undoStreak('meds', 'Medicin'); return; }
+    logStreak('meds', 'Medicin');
+  }
+
+  function updateMedsTime() {
+    state.meds.time = document.getElementById('medsTimeInput').value || '08:00';
+    saveState();
+    renderMeds();
+  }
+
+  async function alarmMeds() {
+    const [h, m] = (state.meds.time || '08:00').split(':').map(Number);
+    await setSystemAlarm(h, m, 'Medicin');
+  }
+
+  /* ===== v5: VITAMINER (streak) ===== */
+  function toggleVitamins() {
+    if (state.vitamins.takenToday) { undoStreak('vitamins', 'Vitaminer'); return; }
+    logStreak('vitamins', 'Vitaminer');
+  }
+
+  function updateVitaminsTime() {
+    state.vitamins.time = document.getElementById('vitaminsTimeInput').value || '08:00';
+    saveState();
+    renderMeds();
+  }
+
+  async function alarmVitamins() {
+    const [h, m] = (state.vitamins.time || '08:00').split(':').map(Number);
+    await setSystemAlarm(h, m, 'Vitaminer');
+  }
+
+  /* ===== v5: SMÖRJA (streak) ===== */
+  function toggleLotion() {
+    if (state.lotion.doneToday) { undoStreak('lotion', 'Smörja'); return; }
+    logStreak('lotion', 'Smörja');
+  }
+
+  async function alarmLotion() {
+    await setSystemAlarm(21, 0, 'Smörja ansiktet');
+  }
+
+  /* ===== v5: STRETCH / ÖVNINGAR (5 min timer + streak) ===== */
+  function startStretchTimer() {
+    clearInterval(stretchInterval);
+    stretchRemaining = 300;
+    updateStretchDisplay();
+    document.getElementById('stretchTimerDisplay').className = 'timer-display running';
+    stretchInterval = setInterval(() => {
+      stretchRemaining -= 1;
+      updateStretchDisplay();
+      if (stretchRemaining <= 0) {
+        clearInterval(stretchInterval);
+        playAlarmTone();
+        document.getElementById('stretchTimerDisplay').className = 'timer-display done';
+        completeStretchManual();
+      }
+    }, 1000);
+  }
+
+  function stopStretchTimer() {
+    clearInterval(stretchInterval);
+    stretchRemaining = 300;
+    const el = document.getElementById('stretchTimerDisplay');
+    el.textContent = '05:00';
+    el.className = 'timer-display';
+  }
+
+  function updateStretchDisplay() {
+    const m = String(Math.floor(Math.max(0, stretchRemaining) / 60)).padStart(2, '0');
+    const s = String(Math.max(0, stretchRemaining) % 60).padStart(2, '0');
+    document.getElementById('stretchTimerDisplay').textContent = `${m}:${s}`;
+  }
+
+  function completeStretchManual() {
+    logStreak('stretch', 'Stretch');
+  }
+
+  async function alarmStretch() {
+    await setSystemAlarm(20, 0, 'Stretch / övningar');
+  }
+
+  /* ===== v5: GYM-TIDER (rutor med alarm) ===== */
+  function addGymTime() {
+    const t = document.getElementById('gymTimeInput').value;
+    const label = (document.getElementById('gymLabelInput').value || '').trim() || 'Gym';
+    if (!t) { showToast('Välj en tid först'); return; }
+    if (state.gym.times.some(g => g.time === t && g.label === label)) {
+      showToast('Den tiden finns redan');
+      return;
+    }
+    state.gym.times.push({ id: 'g' + Date.now(), time: t, label: label });
+    state.gym.times.sort((a, b) => a.time.localeCompare(b.time));
+    document.getElementById('gymLabelInput').value = '';
+    saveState();
+    renderGym();
+    showToast('Gymtid tillagd: ' + t + ' ' + label);
+  }
+
+  function removeGymTime(id) {
+    state.gym.times = state.gym.times.filter(g => g.id !== id);
+    saveState();
+    renderGym();
+    showToast('Gymtid borttagen');
+  }
+
+  async function alarmGymTime(id) {
+    const g = state.gym.times.find(x => x.id === id);
+    if (!g) return;
+    const [h, m] = g.time.split(':').map(Number);
+    await setSystemAlarm(h, m, 'Gym: ' + g.label);
+  }
+
+  function renderGym() {
+    const grid = document.getElementById('gymGrid');
+    const times = state.gym.times || [];
+    document.getElementById('gymCountBadge').textContent = times.length + (times.length === 1 ? ' tid' : ' tider');
+    if (!times.length) {
+      grid.innerHTML = '<div class="sub-stat" style="grid-column:1/-1;">Inga gymtider inlagda än. Lägg till en tid ovan.</div>';
+    } else {
+      grid.innerHTML = times.map(g => `
+        <div class="streak-card" style="padding:12px;">
+          <div class="card-header" style="margin-bottom:6px;">
+            <span class="card-title pink">${g.label}</span>
+            <span class="badge pink">${g.time}</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn primary sm" onclick="alarmGymTime('${g.id}')">⏰ Påminnelse</button>
+            <button class="btn danger sm" onclick="removeGymTime('${g.id}')">Ta bort</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Stretch / övningar (streak-ruta under Steg)
+    document.getElementById('stretchBadge').textContent = state.stretch.doneToday ? 'GJORD IDAG' : 'EJ GJORD';
+    document.getElementById('stretchBadge').className = 'badge ' + (state.stretch.doneToday ? 'cyan' : '');
+    document.getElementById('stretchStreakText').textContent = `Streak: ${state.stretch.streak} dagar`;
+    document.getElementById('stretchSubText').textContent = state.stretch.doneToday
+      ? 'Klar för idag. Kroppen tackar.'
+      : '5 min stretch. Alarm ljuder vid 00:00.';
+    renderStreakDots('stretchDots', state.stretch.streak, state.stretch.doneToday);
+  }
+
+  /* ===== v5: ÅLDER / BMI / FRONTSIDA ===== */
+  function getAge() {
+    const a = state.profile.age;
+    return (typeof a === 'number' && a > 0) ? a : null;
+  }
+
+  function getBMI() {
+    const h = state.profile.heightCm;
+    const w = getLatestWeight();
+    if (!h || !w) return null;
+    const m = h / 100;
+    return w / (m * m);
+  }
+
+  function getBmiClass(bmi) {
+    if (bmi === null) return { label: '--', cls: '' };
+    if (bmi < 18.5) return { label: 'UNDERVIKT', cls: 'cyan' };
+    if (bmi < 25) return { label: 'NORMAL', cls: 'green' };
+    if (bmi < 30) return { label: 'ÖVERVIKT', cls: 'pink' };
+    return { label: 'FETMA', cls: 'pink' };
+  }
+
+  function renderStreakDots(elId, streak, doneToday) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const shown = Math.min(streak, 14);
+    let html = '';
+    for (let i = 0; i < Math.max(shown, 7); i++) {
+      const on = i < shown;
+      const isToday = on && i === shown - 1 && doneToday;
+      html += `<span class="streak-dot${on ? ' on' : ''}${isToday ? ' today' : ''}"></span>`;
+    }
+    el.innerHTML = html;
+  }
+
+  function renderFrontpage() {
+    const age = getAge();
+    document.getElementById('fpAge').textContent = age !== null ? age + ' år' : '--';
+    document.getElementById('fpAgeSub').textContent = age !== null ? 'Profil' : 'Ange i Profil';
+
+    const bmi = getBMI();
+    const bc = getBmiClass(bmi);
+    document.getElementById('fpBmi').textContent = bmi !== null ? bmi.toFixed(1) : '--';
+    document.getElementById('fpBmi').className = 'fp-value ' + (bc.cls || '');
+    document.getElementById('fpBmiSub').textContent = bmi !== null ? bc.label : 'Längd + vikt';
+
+    const routines = [
+      { k: 'sugar', done: state.sugar.streak > 0 },
+      { k: 'creatine', done: state.creatine.takenToday },
+      { k: 'cold', done: state.cold.lastDoneDate === state.todayKey },
+      { k: 'teeth', done: state.teeth.doneToday },
+      { k: 'meds', done: state.meds.takenToday },
+      { k: 'vitamins', done: state.vitamins.takenToday },
+      { k: 'lotion', done: state.lotion.doneToday },
+      { k: 'stretch', done: state.stretch.doneToday }
+    ];
+    const doneCount = routines.filter(r => r.done).length;
+    document.getElementById('fpStreaks').textContent = doneCount + '/' + routines.length;
+    document.getElementById('fpStreaksSub').textContent = doneCount === routines.length ? 'Allt avklarat!' : 'Rutiner avklarade';
+  }
+
+  function updateBedtime() {
+    state.profile.bedtime = document.getElementById('bedtimeInput').value || '23:00';
+    saveState();
+    renderMeds();
+  }
+
+  function checkScreenCutoff() {
+    playAlarmTone('chime');
+    showToast('Skärmstopp 45 min före läggdags (' + state.profile.bedtime + ')');
+  }
+
+  function renderMeds() {
+    document.getElementById('sugarDaysDisplay').textContent = `${state.sugar.streak} dagar`;
+    document.getElementById('sugarPbBadge').textContent = `PB: ${state.sugar.pb}d`;
+
+    const nowMg = getActiveCaffeineAt(Date.now());
+    const bedMg = getActiveCaffeineAt(getNextBedtimeTs());
+    document.getElementById('caffeineTodayMg').textContent = getTodayCaffeineTotal();
+    document.getElementById('caffeineActiveBadge').textContent = `Aktivt: ${nowMg} mg`;
+    document.getElementById('caffeineSleepEst').textContent =
+      `Kvar vid läggdags (${state.profile.bedtime}): ~${bedMg} mg (halveringstid 5h)`;
+
+    const wLogs = state.weight.logs;
+    const latestW = getLatestWeight();
+    document.getElementById('weightCurrentDisplay').textContent = latestW !== null ? latestW.toFixed(1) : '--';
+    if (wLogs.length >= 2) {
+      const diff = (wLogs[wLogs.length - 1].val - wLogs[wLogs.length - 2].val).toFixed(1);
+      const badge = document.getElementById('weightDiffBadge');
+      badge.textContent = (diff > 0 ? '+' : '') + diff + ' kg';
+      badge.className = 'badge ' + (diff <= 0 ? 'cyan' : 'pink');
+    } else {
+      document.getElementById('weightDiffBadge').textContent = '0.0 kg';
+    }
+    const totW = latestW && state.profile.startWeight ? (latestW - state.profile.startWeight).toFixed(1) : '0.0';
+    document.getElementById('weightTotalDiffText').textContent =
+      `Total diff sedan start: ${totW > 0 ? '+' : ''}${totW} kg`;
+    document.getElementById('weightChips').innerHTML = wLogs.slice(-5).map(l =>
+      `<span class="chip">${l.date.slice(5)}: ${l.val}kg</span>`
+    ).join('');
+
+    const waistLogs = state.waist.logs;
+    const latestWaist = getLatestWaist();
+    document.getElementById('waistCurrentDisplay').textContent = latestWaist !== null ? latestWaist.toFixed(1) : '--';
+    if (waistLogs.length >= 2) {
+      const diff = (waistLogs[waistLogs.length - 1].val - waistLogs[waistLogs.length - 2].val).toFixed(1);
+      const badge = document.getElementById('waistDiffBadge');
+      badge.textContent = (diff > 0 ? '+' : '') + diff + ' cm';
+      badge.className = 'badge ' + (diff <= 0 ? 'cyan' : 'pink');
+    } else {
+      document.getElementById('waistDiffBadge').textContent = '0.0 cm';
+    }
+    const totWaist = latestWaist && state.profile.startWaist ? (latestWaist - state.profile.startWaist).toFixed(1) : '0.0';
+    const whtr = latestWaist && state.profile.heightCm ? (latestWaist / state.profile.heightCm).toFixed(2) : '--';
+    document.getElementById('waistWhtrText').textContent =
+      `WHtR: ${whtr} // Total diff: ${totWaist > 0 ? '+' : ''}${totWaist} cm`;
+    document.getElementById('waistChips').innerHTML = waistLogs.slice(-5).map(l =>
+      `<span class="chip">${l.date.slice(5)}: ${l.val}cm</span>`
+    ).join('');
+
+    document.getElementById('mealBoxCount').textContent = state.mealBoxes.stock;
+    document.getElementById('mealBoxTodayBadge').textContent = `Idag: ${state.mealBoxes.eatenToday} ätna`;
+    document.getElementById('mealBoxSubText').textContent =
+      state.mealBoxes.stock <= 2
+        ? 'Lågt lager! Dags att storkoka nästa batch.'
+        : 'Lagret är laddat och redo.';
+
+    const pGoal = getProteinGoal();
+    const pPct = Math.min(100, Math.round((state.protein.grams / pGoal) * 100));
+    document.getElementById('proteinCurrent').textContent = state.protein.grams;
+    document.getElementById('proteinGoal').textContent = pGoal;
+    document.getElementById('proteinPctBadge').textContent = pPct + '%';
+    document.getElementById('proteinProgress').style.width = pPct + '%';
+
+    document.getElementById('coldStreakBadge').textContent = `Streak: ${state.cold.streak}d`;
+
+    document.getElementById('creatineStreak').textContent = state.creatine.streak;
+    document.getElementById('creatineBadge').textContent = state.creatine.takenToday ? 'TAGEN IDAG' : 'EJ TAGEN';
+    document.getElementById('creatineBadge').className = 'badge ' + (state.creatine.takenToday ? 'cyan' : '');
+    document.getElementById('bedtimeInput').value = state.profile.bedtime || '23:00';
+    const [bh, bm] = (state.profile.bedtime || '23:00').split(':').map(Number);
+    const cutDate = new Date();
+    cutDate.setHours(bh, bm - 45, 0, 0);
+    const cutStr = cutDate.toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('bedtimeStatusText').textContent =
+      `Läggdags: ${state.profile.bedtime} // Skärmstopp: ${cutStr}`;
+
+    const sleepMins = state.healthConnect.sleepMinutes;
+    document.getElementById('hcSleepInlineText').textContent = sleepMins
+      ? `HC Sömn senaste natt: ${Math.floor(sleepMins / 60)}h ${sleepMins % 60}m`
+      : 'HC Sömn senaste natt: Ej synkad';
+
+    /* ===== v5: NYA STREAK-RUTOR ===== */
+    // Borsta tänderna
+    document.getElementById('teethBadge').textContent = state.teeth.doneToday ? 'GJORD IDAG' : 'EJ GJORD';
+    document.getElementById('teethBadge').className = 'badge ' + (state.teeth.doneToday ? 'cyan' : '');
+    document.getElementById('teethStreakText').textContent = `Streak: ${state.teeth.streak} dagar`;
+    document.getElementById('teethSubText').textContent = state.teeth.doneToday
+      ? 'Klar för idag. Snyggt.'
+      : '2 min timer. Alarm ljuder vid 00:00.';
+    renderStreakDots('teethDots', state.teeth.streak, state.teeth.doneToday);
+
+    // Medicin
+    document.getElementById('medsStreakNum').textContent = state.meds.streak;
+    document.getElementById('medsStreakNum').className = 'streak-flame' + (state.meds.streak === 0 ? ' zero' : '');
+    document.getElementById('medsBadge').textContent = state.meds.takenToday ? 'TAGEN IDAG' : 'EJ TAGEN';
+    document.getElementById('medsBadge').className = 'badge ' + (state.meds.takenToday ? 'cyan' : '');
+    document.getElementById('medsToggleBtn').textContent = state.meds.takenToday ? 'Ångra medicin' : 'Ta medicin';
+    document.getElementById('medsTimeInput').value = state.meds.time || '08:00';
+    renderStreakDots('medsDots', state.meds.streak, state.meds.takenToday);
+
+    // Vitaminer
+    document.getElementById('vitaminsStreakNum').textContent = state.vitamins.streak;
+    document.getElementById('vitaminsStreakNum').className = 'streak-flame' + (state.vitamins.streak === 0 ? ' zero' : '');
+    document.getElementById('vitaminsBadge').textContent = state.vitamins.takenToday ? 'TAGNA IDAG' : 'EJ TAGNA';
+    document.getElementById('vitaminsBadge').className = 'badge ' + (state.vitamins.takenToday ? 'cyan' : '');
+    document.getElementById('vitaminsToggleBtn').textContent = state.vitamins.takenToday ? 'Ångra vitaminer' : 'Ta vitaminer';
+    document.getElementById('vitaminsTimeInput').value = state.vitamins.time || '08:00';
+    renderStreakDots('vitaminsDots', state.vitamins.streak, state.vitamins.takenToday);
+
+    // Smörja
+    document.getElementById('lotionStreakNum').textContent = state.lotion.streak;
+    document.getElementById('lotionStreakNum').className = 'streak-flame' + (state.lotion.streak === 0 ? ' zero' : '');
+    document.getElementById('lotionBadge').textContent = state.lotion.doneToday ? 'GJORD IDAG' : 'EJ GJORD';
+    document.getElementById('lotionBadge').className = 'badge ' + (state.lotion.doneToday ? 'cyan' : '');
+    document.getElementById('lotionToggleBtn').textContent = state.lotion.doneToday ? 'Ångra smörja' : 'Smörj ansiktet';
+    renderStreakDots('lotionDots', state.lotion.streak, state.lotion.doneToday);
+  }
+
+  function registerPulseTap() {
+    const now = Date.now();
+    pulseTaps.push(now);
+    if (pulseTaps.length > 4) pulseTaps.shift();
+    if (pulseTaps.length < 4) {
+      document.getElementById('tapPulseBtn').textContent = `TAPPA TAKT (${4 - pulseTaps.length} kvar)`;
+      return;
+    }
+    const avgInterval = (pulseTaps[3] - pulseTaps[0]) / 3;
+    const bpm = Math.round(60000 / avgInterval);
+    pulseTaps = [];
+    document.getElementById('tapPulseBtn').textContent = 'TAPPA TAKT (4 tryck)';
+    savePulseReading(bpm);
+  }
+
+  function resetPulseTap() {
+    pulseTaps = [];
+    document.getElementById('tapPulseBtn').textContent = 'TAPPA TAKT (4 tryck)';
+  }
+
+  function logManualPulse() {
+    const bpm = parseInt(document.getElementById('manualPulseInput').value, 10);
+    if (isNaN(bpm) || bpm < 35 || bpm > 230) return;
+    document.getElementById('manualPulseInput').value = '';
+    savePulseReading(bpm);
+  }
+
+  function savePulseReading(bpm) {
+    state.pulse.latest = bpm;
+    const timeStr = new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+    state.pulse.logs.unshift(`${timeStr}: ${bpm} BPM`);
+    state.pulse.logs = state.pulse.logs.slice(0, 8);
+    saveState();
+    renderPulse();
+    showToast(`Puls loggad: ${bpm} BPM`);
+  }
+
+  function renderPulse() {
+    document.getElementById('pulseCurrentDisplay').textContent = state.pulse.latest || '--';
+    document.getElementById('pulseRestingText').textContent =
+      `Vilopuls (HC): ${state.pulse.resting || '--'} BPM // Mål cardio: ~150 BPM`;
+    const hcEl = document.getElementById('pulseHcText');
+    if (hcEl) {
+      hcEl.textContent = Native.available
+        ? (state.healthConnect.lastSync
+            ? `Health Connect: puls & vilopuls hämtas automatiskt (senast ${state.healthConnect.lastSync}).`
+            : 'Health Connect: puls & vilopuls hämtas automatiskt vid start.')
+        : 'Puls hämtas automatiskt från Health Connect i APK:n. I webbläsaren loggar du manuellt.';
+    }
+    document.getElementById('pulseChips').innerHTML = state.pulse.logs.length
+      ? state.pulse.logs.map(x => `<span class="chip">${x}</span>`).join('')
+      : '<span class="chip">Inga pulsmätningar idag</span>';
+  }
+
+  async function syncHealthConnect() {
+    const nowStr = new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+
+    // I webbläsaren finns ingen Health Connect — säg det rakt ut istället
+    // för att fylla i påhittade siffror.
+    if (!Native.available) {
+      showToast('Health Connect kräver Android-appen (APK)');
+      return;
+    }
+
+    const granted = await Native.requestHealthPermission();
+    if (!granted) {
+      showToast('Health Connect-behörighet nekad');
+      return;
+    }
+
+    const snap = await Native.getHealthSnapshot();
+    if (!snap) {
+      showToast('Health Connect: kunde inte läsa data');
+      return;
+    }
+
+    // Steg: Health Connect är källan. Vi tar max av appens egna manuella
+    // tillägg och telefonens faktiska siffra, så inget räknas dubbelt.
+    if (typeof snap.steps === 'number' && snap.steps >= 0) {
+      state.steps.count = Math.max(state.steps.count, snap.steps);
+      state.steps.distanceKm = +(state.steps.count * 0.00076).toFixed(2);
+    }
+    if (typeof snap.activeKcal === 'number' && snap.activeKcal >= 0) {
+      state.steps.activeKcal = Math.max(state.steps.activeKcal, Math.round(snap.activeKcal));
+    }
+    if (typeof snap.workouts === 'number' && snap.workouts >= 0) {
+      state.steps.workouts = Math.max(state.steps.workouts, snap.workouts);
+    }
+    if (typeof snap.restingPulse === 'number' && snap.restingPulse > 0) {
+      state.pulse.resting = Math.round(snap.restingPulse);
+    }
+    // Puls: Health Connect är källan. Senaste mätningen loggas automatiskt
+    // så användaren slipper fylla i manuellt (manuell loggning finns kvar).
+    if (typeof snap.latestPulse === 'number' && snap.latestPulse > 0) {
+      const bpm = Math.round(snap.latestPulse);
+      if (state.pulse.latest !== bpm) {
+        state.pulse.latest = bpm;
+        const t = new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' });
+        state.pulse.logs.unshift(`${t}: ${bpm} BPM (HC)`);
+        state.pulse.logs = state.pulse.logs.slice(0, 8);
+      }
+    }
+    if (typeof snap.leanBodyMassKg === 'number' && snap.leanBodyMassKg > 0) {
+      state.healthConnect.leanBodyMass = +snap.leanBodyMassKg.toFixed(1);
+    }
+    if (typeof snap.bmr === 'number' && snap.bmr > 0) {
+      state.healthConnect.bmr = Math.round(snap.bmr);
+    }
+    if (typeof snap.sleepMinutes === 'number' && snap.sleepMinutes > 0) {
+      state.healthConnect.sleepMinutes = Math.round(snap.sleepMinutes);
+    }
+    // Vikt från Health Connect: logga bara om den skiljer sig från senaste.
+    if (typeof snap.weightKg === 'number' && snap.weightKg > 20) {
+      const latest = getLatestWeight();
+      if (!latest || Math.abs(latest - snap.weightKg) >= 0.1) {
+        state.weight.logs.push({ date: new Date().toISOString().slice(0, 10), val: +snap.weightKg.toFixed(1) });
+      }
+    }
+
+    state.healthConnect.lastSync = nowStr;
+    saveState();
+    renderAll();
+    showToast('Health Connect synkad (' + nowStr + ')');
+  }
+
+  function renderScience() {
+    document.getElementById('hcLastSyncBadge').textContent = state.healthConnect.lastSync
+      ? `Synkad ${state.healthConnect.lastSync}`
+      : 'Ej synkad';
+
+    const latestW = getLatestWeight();
+    const latestWaist = getLatestWaist();
+    const totW = latestW && state.profile.startWeight ? (latestW - state.profile.startWeight).toFixed(1) : '0.0';
+    const totWaist = latestWaist && state.profile.startWaist ? (latestWaist - state.profile.startWaist).toFixed(1) : '0.0';
+    const whtr = latestWaist && state.profile.heightCm ? (latestWaist / state.profile.heightCm).toFixed(2) : '--';
+    const bedMg = getActiveCaffeineAt(getNextBedtimeTs());
+    const sleepStr = state.healthConnect.sleepMinutes
+      ? `${Math.floor(state.healthConnect.sleepMinutes / 60)}h ${state.healthConnect.sleepMinutes % 60}m`
+      : '--';
+
+    const rows = [
+      { lbl: 'Ålder & BMI', val: `${getAge() !== null ? getAge() + ' år' : '--'} // ${getBMI() !== null ? getBMI().toFixed(1) + ' (' + getBmiClass(getBMI()).label + ')' : '--'}`, cls: 'cyan' },
+      { lbl: 'Sockerfri Streak vs. PB', val: `${state.sugar.streak}d / ${state.sugar.pb}d`, cls: 'pink' },
+      { lbl: 'Vikt- vs. Midjetrend', val: `${totW > 0 ? '+' : ''}${totW} kg // ${totWaist > 0 ? '+' : ''}${totWaist} cm`, cls: 'cyan' },
+      { lbl: 'Midja-till-längd-kvot (WHtR)', val: whtr, cls: 'cyan' },
+      { lbl: 'Koffein idag / kvar vid läggdags', val: `${getTodayCaffeineTotal()} mg / ~${bedMg} mg`, cls: bedMg > 50 ? 'pink' : 'green' },
+      { lbl: 'Puls & Vilopuls (HC)', val: `${state.pulse.latest || '--'} BPM // ${state.pulse.resting || '--'} BPM vila`, cls: 'cyan' },
+      { lbl: 'Sömn senaste natt (HC)', val: sleepStr, cls: 'cyan' },
+      { lbl: 'Muskelmassa & BMR (HC)', val: `${state.healthConnect.leanBodyMass || '--'} kg // ${state.healthConnect.bmr || '--'} kcal`, cls: '' },
+      { lbl: 'Rutin-streaks (tänder/medicin/vitaminer/smörja)', val: `${state.teeth.streak}d / ${state.meds.streak}d / ${state.vitamins.streak}d / ${state.lotion.streak}d`, cls: 'green' },
+      { lbl: 'Kreatin & Kalldusch streak', val: `${state.creatine.streak}d // ${state.cold.streak}d`, cls: 'cyan' },
+      { lbl: 'Gymtider inlagda', val: `${(state.gym.times || []).length} st`, cls: 'pink' },
+      { lbl: 'Matlådor redo / ätna idag', val: `${state.mealBoxes.stock} st / ${state.mealBoxes.eatenToday} st`, cls: 'green' }
+    ];
+
+    document.getElementById('scienceStatsList').innerHTML = rows.map(r => `
+      <div class="stat-row">
+        <span class="lbl">${r.lbl}</span>
+        <span class="val ${r.cls}">${r.val}</span>
+      </div>
+    `).join('');
+  }
+
+  function exportDataJson() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `you_monster_backup_${state.todayKey}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Backup nedladdad!');
+  }
+
+  function factoryReset() {
+    if (!confirm('Radera all sparad data i you MONSTER?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = structuredClone(defaultState);
+    renderAll();
+    openProfileModal();
+  }
+
+  function renderAll() {
+    checkDayRollover();
+    renderFast();
+    renderWater();
+    renderSteps();
+    renderMeds();
+    renderGym();
+    renderPulse();
+    renderScience();
+    renderFrontpage();
+  }
+
+  renderAll();
+  setupWaterReminder();
+  fastInterval = setInterval(renderFast, 1000);
+  if (!state.profile.configured) {
+    openProfileModal();
+  }
+
+  /* Auto-synk: i APK:n hämtas Health Connect-data automatiskt vid start och
+     var 15:e minut, så användaren fyller i så lite som möjligt manuellt.
+     I webbläsaren finns ingen Health Connect och inget anrop görs. */
+  if (Native.available) {
+    setTimeout(() => { syncHealthConnect(); }, 1200);
+    setInterval(() => { syncHealthConnect(); }, 15 * 60 * 1000);
+  }
+</script>
+</body>
+</html>

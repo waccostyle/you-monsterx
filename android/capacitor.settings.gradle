@@ -1,0 +1,5 @@
+// you MONSTER — Capacitor-modulinställningar
+// Genereras normalt av `npx cap sync android`, men är incheckad så att
+// Gradle kan bygga även utan att sync körts först.
+include ':capacitor-android'
+project(':capacitor-android').projectDir = new File('../node_modules/@capacitor/android/capacitor')

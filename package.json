@@ -1,0 +1,17 @@
+{
+  "name": "you-monster",
+  "version": "5.0.0",
+  "private": true,
+  "description": "you MONSTER - local-first fasting/water/steps/meds/BPM tracker",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

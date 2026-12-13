@@ -1,0 +1,85 @@
+// you MONSTER — app build.gradle
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+// --- Signering av release-APK -------------------------------------------
+// Läses från android/keystore.properties om den finns (lokalt), annars från
+// miljövariabler (GitHub Actions). Saknas båda byggs release osignerad.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+
+def storeFilePath = keystoreProps['storeFile'] ?: System.getenv('KEYSTORE_PATH')
+def storePasswordVal = keystoreProps['storePassword'] ?: System.getenv('KEYSTORE_PASSWORD')
+def keyAliasVal = keystoreProps['keyAlias'] ?: System.getenv('KEY_ALIAS')
+def keyPasswordVal = keystoreProps['keyPassword'] ?: System.getenv('KEY_PASSWORD')
+
+def hasSigning = storeFilePath != null && new File(storeFilePath).exists() \
+        && storePasswordVal && keyAliasVal && keyPasswordVal
+
+android {
+    namespace 'ai.youmonster.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ai.youmonster.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 5
+        versionName "5.0"
+    }
+
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile file(storeFilePath)
+                storePassword storePasswordVal
+                keyAlias keyAliasVal
+                keyPassword keyPasswordVal
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            // Debug-APK:en signeras automatiskt med debug-nyckeln.
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// Genereras av `npx cap sync android` — innehåller plugin-beroenden.
+if (file('capacitor.build.gradle').exists()) {
+    apply from: 'capacitor.build.gradle'
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation "androidx.core:core-ktx:1.12.0"
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    // Health Connect
+    implementation "androidx.health.connect:connect-client:1.1.0-alpha10"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"
+}
